@@ -1,0 +1,12 @@
+{
+  "frame_skip": 5,
+  "confidence_threshold": 0.45,
+  "snapshot_on_alert": true,
+  "save_annotated_video": false,
+  "simulation_mode": true,
+  "dock_occupancy_seconds": 8,
+  "queue_vehicle_limit": 2,
+  "queue_buildup_seconds": 6,
+  "unattended_seconds": 8,
+  "event_cooldown_seconds": 10
+}
