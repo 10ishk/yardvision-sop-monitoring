@@ -17,6 +17,10 @@ Logistics teams often rely on manual CCTV review to understand dock occupancy, q
 - Log events to SQLite for review, false-positive marking, notes, and CSV export.
 - Present operational summaries through a Streamlit dashboard.
 
+## Dashboard Screenshot
+
+![YardVision SOP compliance dashboard](screenshots/dashboard.png)
+
 ## Tech Stack
 
 - Python

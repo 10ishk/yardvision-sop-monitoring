@@ -142,11 +142,12 @@ def compliance_summary_page() -> None:
     events = logger.list_events()
     summary = logger.summary()
 
-    kpi_cols = st.columns(4)
-    kpi_cols[0].metric("Total events", summary["total_events"])
-    kpi_cols[1].metric("Critical alerts", summary["critical_alerts"])
-    kpi_cols[2].metric("Reviewed", f"{summary['reviewed_percent']}%")
-    kpi_cols[3].metric("False positive rate", f"{summary['false_positive_rate']}%")
+    kpi_row_a = st.columns(2)
+    kpi_row_b = st.columns(2)
+    kpi_row_a[0].metric("Total events", summary["total_events"])
+    kpi_row_a[1].metric("Critical alerts", summary["critical_alerts"])
+    kpi_row_b[0].metric("Reviewed", f"{summary['reviewed_percent']}%")
+    kpi_row_b[1].metric("False positive rate", f"{summary['false_positive_rate']}%")
 
     if not events:
         st.info("No events are available for charts yet.")
@@ -259,7 +260,7 @@ def evidence_gallery_page() -> None:
         evidence = Path(event["evidence_image_path"])
         image_path = evidence if evidence.is_absolute() else ROOT / evidence
         if image_path.exists():
-            st.image(str(image_path), caption=f"{event['created_at']} - {event['alert_message']}", use_container_width=True)
+            st.image(str(image_path), caption=f"{event['created_at']} - {event['alert_message']}", use_column_width=True)
 
 
 def _render_processing_result(result: dict) -> None:
@@ -273,7 +274,7 @@ def _render_processing_result(result: dict) -> None:
         st.warning("YOLO model could not be loaded. Simulation detections were used.")
 
     if result.get("last_frame") is not None:
-        st.image(result["last_frame"], channels="BGR", caption="Last annotated frame", use_container_width=True)
+        st.image(result["last_frame"], channels="BGR", caption="Last annotated frame", use_column_width=True)
 
     if result["events"]:
         st.dataframe(pd.DataFrame(result["events"]), use_container_width=True, hide_index=True)
